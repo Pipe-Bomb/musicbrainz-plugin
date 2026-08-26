@@ -1,4 +1,4 @@
-import { TrackInformationHelper } from "@sdk";
+import { TrackInformationHelper } from "@pipe-bomb/plugin-sdk";
 import { IAudioMetadata, parseStream } from "music-metadata";
 import { Cache } from "./cache.js";
 

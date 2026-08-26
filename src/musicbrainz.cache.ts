@@ -1,4 +1,4 @@
-import { Logger } from "@sdk";
+import { Logger } from "@pipe-bomb/plugin-sdk";
 import { PersistentCache } from "./persistent-cache.js";
 import { requestMusicBrainz } from "./util/musicbrainz.util.js";
 import {

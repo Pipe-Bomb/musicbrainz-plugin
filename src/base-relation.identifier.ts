@@ -3,7 +3,7 @@ import {
 	Logger,
 	ArtistIdentifier,
 	ArtistInformationHelper,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 import { MusicBrainzRelation } from "./type/musicbrainz.js";
 import { MusicBrainzCache } from "./musicbrainz.cache.js";
 

@@ -10,7 +10,7 @@ import {
 	Logger,
 	TrackInformationHelper,
 	TrackMetadata,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 import { AxiosError } from "axios";
 import { VARIOUS_ARTISTS_UUID } from "../constants.js";
 import { MusicBrainzCache } from "../musicbrainz.cache.js";

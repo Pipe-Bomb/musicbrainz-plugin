@@ -9,7 +9,7 @@ import {
 	Logger,
 	TrackInformationHelper,
 	TrackMetadata,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 import Axios, { AxiosError } from "axios";
 import {
 	CoverArtArchiveResponse,

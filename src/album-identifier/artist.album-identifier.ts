@@ -4,7 +4,7 @@ import {
 	AlbumInformationHelper,
 	IdentifierDependency,
 	Logger,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 import { VARIOUS_ARTISTS_UUID } from "../constants.js";
 import { MusicBrainzCache } from "../musicbrainz.cache.js";
 

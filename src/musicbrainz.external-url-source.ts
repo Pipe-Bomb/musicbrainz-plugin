@@ -4,7 +4,7 @@ import {
 	ExternalUrl,
 	ExternalUrlSource,
 	TrackExternalUrlHelper,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 
 export class MusicBrainzExternalUrlSource implements ExternalUrlSource {
 	getAlbumUrls(helper: AlbumExternalUrlHelper): ExternalUrl[] | null {

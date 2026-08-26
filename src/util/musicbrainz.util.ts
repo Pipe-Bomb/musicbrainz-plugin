@@ -1,7 +1,7 @@
 import Axios, { AxiosError, RawAxiosRequestHeaders } from "axios";
 import { Queue } from "./queue.js";
 import { USER_AGENT } from "../constants.js";
-import { Logger } from "@sdk";
+import { Logger } from "@pipe-bomb/plugin-sdk";
 
 const MB_BASE_URL = "https://musicbrainz.org/ws/2";
 const HEADERS: RawAxiosRequestHeaders = {

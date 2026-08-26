@@ -1,4 +1,8 @@
-import { TrackInformationHelper, Logger, IdentifierDependency } from "@sdk";
+import {
+	TrackInformationHelper,
+	Logger,
+	IdentifierDependency,
+} from "@pipe-bomb/plugin-sdk";
 import { BaseMetadataIdentifier } from "./base-metadata.identifier.js";
 import { MusicBrainzISRC } from "./type/musicbrainz.js";
 

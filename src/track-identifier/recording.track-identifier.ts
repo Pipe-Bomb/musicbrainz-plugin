@@ -1,6 +1,6 @@
 import { ICommonTagsResult } from "music-metadata";
 import { AcoustIdResult } from "../type/acoustid.js";
-import { TrackIdentifierTarget } from "@sdk";
+import { TrackIdentifierTarget } from "@pipe-bomb/plugin-sdk";
 import { MusicBrainzISRC } from "../type/musicbrainz.js";
 import { BaseIsrcMetadataIdentifier } from "../base-isrc-metadata.identifier.js";
 import { getBestAcoustIdRecording } from "../util/acoustid.util.js";

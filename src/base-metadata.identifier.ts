@@ -4,7 +4,7 @@ import {
 	TrackIdentifierTarget,
 	TrackInformationHelper,
 	Logger,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 import { ICommonTagsResult } from "music-metadata";
 import { getTrackMetadata } from "./util/track.util.js";
 import { AcoustIdResult } from "./type/acoustid.js";

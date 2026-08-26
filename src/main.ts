@@ -1,4 +1,4 @@
-import type PipeBomb from "@sdk";
+import type PipeBomb from "@pipe-bomb/plugin-sdk";
 import { CoverArtArchiveAttributeSource } from "./attribute-source/cover-art-archive.attribute-source.js";
 import { MusicBrainzAttributeSource } from "./attribute-source/musicbrainz.attribute-source.js";
 import { ArtistTrackIdentifier } from "./track-identifier/artist.track-identifier.ts.js";

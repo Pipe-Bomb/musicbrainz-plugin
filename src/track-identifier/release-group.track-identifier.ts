@@ -5,7 +5,7 @@ import {
 	Logger,
 	TrackIdentifierTarget,
 	TrackInformationHelper,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 import { MusicBrainzISRC, MusicBrainzRelease } from "../type/musicbrainz.js";
 import { BaseIsrcMetadataIdentifier } from "../base-isrc-metadata.identifier.js";
 import { getBestAcoustIdRecording } from "../util/acoustid.util.js";

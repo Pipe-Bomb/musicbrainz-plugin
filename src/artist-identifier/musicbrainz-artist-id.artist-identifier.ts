@@ -4,7 +4,7 @@ import {
 	IdentifierDependency,
 	Identity,
 	Logger,
-} from "@sdk";
+} from "@pipe-bomb/plugin-sdk";
 import { requestMusicBrainz } from "../util/musicbrainz.util.js";
 import { AxiosError } from "axios";
 import {
