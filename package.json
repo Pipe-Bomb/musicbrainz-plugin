@@ -2,9 +2,29 @@
 	"name": "musicbrainz",
 	"version": "0.0.1",
 	"pipebombEntry": "dist/main.js",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"files": [
+		"dist",
+		"language",
+		"icons"
+	],
 	"scripts": {
 		"build": "rimraf dist && tsc",
+		"prepare": "npm run build",
 		"dev": "nodemon -w src -e ts -x \"npm run build || exit 1\""
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./main.js": {
+			"types": "./dist/main.d.ts",
+			"import": "./dist/main.js"
+		},
+		"./package.json": "./package.json"
 	},
 	"type": "module",
 	"devDependencies": {
@@ -18,7 +38,7 @@
 	},
 	"dependencies": {
 		"@keyv/sqlite": "^4.0.8",
-		"@pipe-bomb/plugin-sdk": "^0.0.2",
+		"@pipe-bomb/plugin-sdk": "^0.7.0",
 		"axios": "^1.15.2",
 		"keyv": "^5.6.0",
 		"music-metadata": "^11.12.3"

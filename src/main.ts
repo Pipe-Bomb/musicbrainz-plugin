@@ -17,76 +17,80 @@ import { MusicBrainzCache } from "./musicbrainz.cache.js";
 import path from "path";
 
 export default class MusicBrainzPlugin implements PipeBomb.Plugin {
-	private api!: PipeBomb.PluginApiContext;
+	private ctx!: PipeBomb.PluginApiContext;
 	private logger!: PipeBomb.Logger;
+	private cache: MusicBrainzCache | null = null;
 
 	enable(apiContext: PipeBomb.PluginApiContext) {
-		this.api = apiContext;
+		this.ctx = apiContext;
 		this.logger = apiContext.getLogger();
 
-		this.api.registerLanguageDirectory("language");
-		this.api.registerIconDirectory("icons");
+		this.ctx.registerLanguageDirectory("language");
+		this.ctx.registerIconDirectory("icons");
 
 		const config = new MusicBrainzConfigManager();
-		this.api.registerConfigManager(config);
+		this.ctx.registerConfigManager(config);
 
-		this.api.registerExternalUrlSource(new MusicBrainzExternalUrlSource());
+		this.ctx.registerExternalUrlSource(new MusicBrainzExternalUrlSource());
 
-		this.api.requestCacheDirectory().then((cacheDir) => {
+		this.ctx.requestCacheDirectory().then((cacheDir) => {
 			const cache = new MusicBrainzCache(
 				path.join(cacheDir, "musicbrainz-cache.db"),
 				this.logger,
 				() => config.getBaseUrl(),
 				() => config.getUserAgent(),
 			);
+			this.cache = cache;
 
-			this.api.registerTrackIdentifier(
+			this.ctx.registerTrackIdentifier(
 				new ArtistTrackIdentifier(config, cache),
 			);
-			this.api.registerTrackIdentifier(
+			this.ctx.registerTrackIdentifier(
 				new RecordingTrackIdentifier(config, cache),
 			);
-			this.api.registerTrackIdentifier(
+			this.ctx.registerTrackIdentifier(
 				new ReleaseGroupTrackIdentifier(config, cache),
 			);
 
-			this.api.registerArtistIdentifier(new SpotifyArtistIdentifier(cache));
-			this.api.registerArtistIdentifier(new DiscogsArtistIdentifier(cache));
-			this.api.registerArtistIdentifier(
+			this.ctx.registerArtistIdentifier(new SpotifyArtistIdentifier(cache));
+			this.ctx.registerArtistIdentifier(new DiscogsArtistIdentifier(cache));
+			this.ctx.registerArtistIdentifier(
 				new SoundCloudArtistPermalinkIdentifier(cache),
 			);
-			this.api.registerArtistIdentifier(
+			this.ctx.registerArtistIdentifier(
 				new MusicBrainzArtistIdArtistIdentifier(
 					() => config.getBaseUrl(),
 					() => config.getUserAgent(),
 				),
 			);
-			this.api.registerArtistIdentifier(
+			this.ctx.registerArtistIdentifier(
 				new YoutubeHandleArtistIdentifier(cache),
 			);
-			this.api.registerArtistIdentifier(
+			this.ctx.registerArtistIdentifier(
 				new YoutubeChannelIdArtistIdentifier(cache),
 			);
 
-			this.api.registerAlbumIdentifier(
+			this.ctx.registerAlbumIdentifier(
 				new MusicBrainzArtistAlbumIdentifier(cache),
 			);
 
-			this.api.registerAttributeSource(new MusicBrainzAttributeSource(cache));
+			this.ctx.registerAttributeSource(new MusicBrainzAttributeSource(cache));
 
-			this.api.registerAttributeSource(
+			this.ctx.registerAttributeSource(
 				new CoverArtArchiveAttributeSource(() => config.getUserAgent()),
 			);
 		});
 	}
 
-	disable() {}
-
-	public getLogger() {
-		return this.logger;
+	disable() {
+		this.cache = null;
 	}
 
+	// public getLogger() {
+	// 	return this.logger;
+	// }
+
 	public getApi() {
-		return this.api;
+		return this.cache;
 	}
 }
