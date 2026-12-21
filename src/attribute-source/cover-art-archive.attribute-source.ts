@@ -15,13 +15,14 @@ import {
 	CoverArtArchiveResponse,
 	CoverArtImage,
 } from "../type/cover-art-archive.js";
-import { USER_AGENT } from "../constants.js";
 import path from "path";
 
 export class CoverArtArchiveAttributeSource implements AttributeSource {
 	public id = "cover-art-archive";
 	private api!: AttributeSourceApiContext;
 	private logger!: Logger;
+
+	constructor(private readonly getUserAgent: () => string) {}
 
 	enable(attributeSourceApiContext: AttributeSourceApiContext): void {
 		this.api = attributeSourceApiContext;
@@ -68,7 +69,7 @@ export class CoverArtArchiveAttributeSource implements AttributeSource {
 				{
 					family: 4,
 					headers: {
-						"User-Agent": USER_AGENT,
+						"User-Agent": this.getUserAgent(),
 					},
 				},
 			);
@@ -94,7 +95,7 @@ export class CoverArtArchiveAttributeSource implements AttributeSource {
 			const response = await Axios.get<Buffer>(image.image, {
 				family: 4,
 				headers: {
-					"User-Agent": USER_AGENT,
+					"User-Agent": this.getUserAgent(),
 				},
 				responseType: "arraybuffer",
 			});

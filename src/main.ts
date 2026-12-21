@@ -74,7 +74,9 @@ export default class MusicBrainzPlugin implements PipeBomb.Plugin {
 
 			this.api.registerAttributeSource(new MusicBrainzAttributeSource(cache));
 
-			this.api.registerAttributeSource(new CoverArtArchiveAttributeSource());
+			this.api.registerAttributeSource(
+				new CoverArtArchiveAttributeSource(() => config.getUserAgent()),
+			);
 		});
 	}
 
