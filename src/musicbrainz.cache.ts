@@ -9,7 +9,6 @@ import {
 } from "./type/musicbrainz.js";
 import Axios, { AxiosError } from "axios";
 import { AcoustIdLookupResponse } from "./type/acoustid.js";
-import { USER_AGENT } from "./constants.js";
 
 type CacheEntry<T> =
 	| {
@@ -28,6 +27,8 @@ export class MusicBrainzCache {
 	constructor(
 		dbFile: string,
 		private readonly logger: Logger,
+		private readonly getBaseUrl: () => string,
+		private readonly getUserAgent: () => string,
 	) {
 		this.cache = new PersistentCache(dbFile);
 	}
@@ -82,6 +83,8 @@ export class MusicBrainzCache {
 			["releases", "release-groups", "artist-credits", "genres", "ratings"],
 			(include) =>
 				requestMusicBrainz<MusicBrainzRecordingResponse>(
+					this.getBaseUrl(),
+					this.getUserAgent(),
 					`/recording/${uuid}`,
 					this.logger,
 					include,
@@ -93,6 +96,8 @@ export class MusicBrainzCache {
 		isrc = isrc.trim();
 		return this.get(`isrc:${isrc}`, ["artists", "releases"], (include) =>
 			requestMusicBrainz<MusicBrainzISRC>(
+				this.getBaseUrl(),
+				this.getUserAgent(),
 				`/isrc/${isrc}`,
 				this.logger,
 				include,
@@ -118,6 +123,8 @@ export class MusicBrainzCache {
 			],
 			(include) =>
 				requestMusicBrainz<MusicBrainzArtist>(
+					this.getBaseUrl(),
+					this.getUserAgent(),
 					`/artist/${uuid}`,
 					this.logger,
 					include,
@@ -131,6 +138,8 @@ export class MusicBrainzCache {
 			["artist-credits", "annotation", "tags", "genres"],
 			(include) =>
 				requestMusicBrainz<MusicBrainzReleaseGroup>(
+					this.getBaseUrl(),
+					this.getUserAgent(),
 					`/release-group/${uuid}`,
 					this.logger,
 					include,
@@ -171,7 +180,7 @@ export class MusicBrainzCache {
 				try {
 					const { data } = await Axios.get<AcoustIdLookupResponse>(requestUrl, {
 						headers: {
-							"User-Agent": USER_AGENT,
+							"User-Agent": this.getUserAgent(),
 						},
 						timeout: 10_000,
 					});

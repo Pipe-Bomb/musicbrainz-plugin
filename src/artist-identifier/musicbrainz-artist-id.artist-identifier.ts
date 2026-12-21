@@ -11,7 +11,6 @@ import {
 	MusicBrainzMultipleResourceResponse,
 	MusicBrainzResource,
 } from "../type/musicbrainz.js";
-import { MusicBrainzCache } from "../musicbrainz.cache.js";
 
 interface Url {
 	url: string;
@@ -21,7 +20,10 @@ interface Url {
 export class MusicBrainzArtistIdArtistIdentifier implements ArtistIdentifier {
 	public readonly id = "musicbrainz_artist_id";
 
-	constructor(private readonly cache: MusicBrainzCache) {}
+	constructor(
+		private readonly getBaseUrl: () => string,
+		private readonly getUserAgent: () => string,
+	) {}
 
 	getDependencies(): IdentifierDependency[] {
 		return [];
@@ -85,7 +87,13 @@ export class MusicBrainzArtistIdArtistIdentifier implements ArtistIdentifier {
 		try {
 			const response = await requestMusicBrainz<
 				MusicBrainzResource | MusicBrainzMultipleResourceResponse
-			>(`/url?${params.toString()}`, logger, ["artist-rels"]);
+			>(
+				this.getBaseUrl(),
+				this.getUserAgent(),
+				`/url?${params.toString()}`,
+				logger,
+				["artist-rels"],
+			);
 
 			const resources: MusicBrainzResource[] = [];
 			if ("url-count" in response) {

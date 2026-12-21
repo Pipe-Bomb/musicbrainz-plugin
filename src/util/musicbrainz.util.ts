@@ -1,17 +1,17 @@
 import Axios, { AxiosError, RawAxiosRequestHeaders } from "axios";
 import { Queue } from "./queue.js";
-import { USER_AGENT } from "../constants.js";
 import { Logger } from "@pipe-bomb/plugin-sdk";
 
-const MB_BASE_URL = "https://musicbrainz.org/ws/2";
+export const MB_BASE_URL = "https://musicbrainz.org/ws/2";
 const HEADERS: RawAxiosRequestHeaders = {
 	Accept: "application/json",
-	"User-Agent": USER_AGENT,
 };
 
 const queue = new Queue(1_100);
 
 export async function requestMusicBrainz<T>(
+	baseUrl: string,
+	userAgent: string,
 	url: string,
 	logger: Logger,
 	include?: string[],
@@ -23,14 +23,24 @@ export async function requestMusicBrainz<T>(
 	}
 	const fullUrl = `${url}${url.includes("?") ? "&" : "?"}${params.toString()}`;
 
-	return await queue.add(() => internalRequest<T>(fullUrl, logger));
+	return await queue.add(() =>
+		internalRequest<T>(baseUrl, userAgent, fullUrl, logger),
+	);
 }
 
-async function internalRequest<T>(url: string, logger: Logger) {
+async function internalRequest<T>(
+	baseUrl: string,
+	userAgent: string,
+	url: string,
+	logger: Logger,
+) {
 	const request = async () => {
 		const { data } = await Axios.get<T>(url, {
-			baseURL: MB_BASE_URL,
-			headers: HEADERS,
+			baseURL: baseUrl,
+			headers: {
+				...HEADERS,
+				"User-Agent": userAgent,
+			},
 			timeout: 10_000,
 			family: 4,
 		});

@@ -16,7 +16,7 @@ import { YoutubeChannelIdArtistIdentifier } from "./artist-identifier/youtube-ch
 import { MusicBrainzCache } from "./musicbrainz.cache.js";
 import path from "path";
 
-export default class Plugin implements PipeBomb.Plugin {
+export default class MusicBrainzPlugin implements PipeBomb.Plugin {
 	private api!: PipeBomb.PluginApiContext;
 	private logger!: PipeBomb.Logger;
 
@@ -36,6 +36,8 @@ export default class Plugin implements PipeBomb.Plugin {
 			const cache = new MusicBrainzCache(
 				path.join(cacheDir, "musicbrainz-cache.db"),
 				this.logger,
+				() => config.getBaseUrl(),
+				() => config.getUserAgent(),
 			);
 
 			this.api.registerTrackIdentifier(
@@ -54,7 +56,10 @@ export default class Plugin implements PipeBomb.Plugin {
 				new SoundCloudArtistPermalinkIdentifier(cache),
 			);
 			this.api.registerArtistIdentifier(
-				new MusicBrainzArtistIdArtistIdentifier(cache),
+				new MusicBrainzArtistIdArtistIdentifier(
+					() => config.getBaseUrl(),
+					() => config.getUserAgent(),
+				),
 			);
 			this.api.registerArtistIdentifier(
 				new YoutubeHandleArtistIdentifier(cache),
